@@ -76,14 +76,15 @@ test("modo Web: redirige búsquedas normales y respeta filtros existentes", () =
 
 // --- content script con chrome simulado ---
 const windows = [];
-after(() => windows.forEach((w) => w.close?.()));
+// Al cerrar, jsdom muta el DOM y el observer agenda otro scan: se apaga el rAF antes.
+after(() => windows.forEach((w) => { w.closed_ = true; w.close?.(); }));
 function loadContent(html, stored = {}) {
   const dom = new JSDOM(html, { runScripts: "outside-only" });
   windows.push(dom.window);
   const ctx = dom.getInternalVMContext();
   const listeners = [];
   const store = { enabled: true, hideAiMode: true, mode: "hide", ...stored };
-  ctx.requestAnimationFrame = (fn) => setTimeout(fn, 0);
+  ctx.requestAnimationFrame = (fn) => setTimeout(() => dom.window.closed_ || fn(), 0);
   ctx.chrome = {
     storage: {
       sync: { get: (defaults, cb) => setTimeout(() => cb({ ...defaults, ...store }), 0) },
