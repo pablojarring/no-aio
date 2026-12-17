@@ -18,6 +18,16 @@ Open-source Chrome extension that removes Google's **AI Overview** (*Visión gen
 
 > 🇪🇸 Extensión open source que quita el resumen de IA de Google. Google no tiene una opción para desactivarlo, así que No AIO es ese interruptor. [Ver sección en español ↓](#español)
 
+## Why
+
+Google offers no setting to turn AI Overviews off, and the research on them is now hard to ignore:
+
+- **Fewer clicks to the open web:** Pew's browsing panel found people clicked a result on 8% of searches with an AI summary vs. 15% without one ([Pew, 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)). A randomised field experiment estimates AI Overviews cause 39.8% fewer organic clicks ([Agarwal & Sen, 2026, working paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6513059)).
+- **Claims their own sources don't back:** 11% of AI Overview claims weren't supported by the page they cited ([Xu et al., IMC 2026](https://arxiv.org/abs/2605.14021)).
+- **Weakest where it matters most:** on 3,611 health questions, AI Overviews scored 54.2% on physician accuracy rubrics ([Agnoli et al., 2026, preprint](https://arxiv.org/abs/2610.39339)).
+
+No AIO doesn't decide for you that AI summaries are bad. It gives you back the choice.
+
 ## Modes
 
 | Mode | What it does | Trade-off |

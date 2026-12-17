@@ -35,6 +35,11 @@
   // "subir hasta el hijo de #rcnt" taparía la página entera.)
   const PROTECTED = "#rso, #center_col, #rhs, #search";
 
+  // Contenedores de la página entera. Si al subir llegamos a uno de estos, algo
+  // cambió en el DOM de Google y preferimos no ocultar nada antes que ocultar
+  // la página completa.
+  const PAGE_SHELL = "#main, #cnt, #rcnt, #searchform, header, form";
+
   const HIDDEN_CLASS = "noaio-hidden";
 
   function normalize(text) {
@@ -43,6 +48,23 @@
 
   function isAioLabel(text) {
     return AIO_LABELS.includes(normalize(text));
+  }
+
+  // Un encabezado es del AIO si su texto es exactamente un título conocido, o
+  // si uno de sus hijos lo es (p. ej. "<span>AI Overview</span><button>Escuchar</button>").
+  // Los títulos de resultados orgánicos van dentro de un enlace, así que esos
+  // se descartan aunque mencionen "AI Overview".
+  function isAioHeading(h) {
+    if (h.closest("a")) return false;
+    if (isAioLabel(h.textContent)) return true;
+    for (const child of h.querySelectorAll("*")) {
+      if (isAioLabel(child.textContent)) return true;
+    }
+    return false;
+  }
+
+  function isPageShell(el) {
+    return el.matches(PAGE_SHELL) || !!el.querySelector(PAGE_SHELL);
   }
 
   function containsProtected(el) {
@@ -62,12 +84,17 @@
   }
 
   function findAioBlocks(doc) {
+    // Sin resultados orgánicos reconocibles no sabemos dónde parar al subir:
+    // mejor dejar el AIO visible que arriesgarnos a esconder la página.
+    if (!doc.querySelector(PROTECTED)) return [];
     const blocks = new Set();
     const headings = doc.querySelectorAll('h1, h2, h3, [role="heading"]');
     for (const h of headings) {
-      if (!isAioLabel(h.textContent)) continue;
+      if (!isAioHeading(h)) continue;
       if (containsProtected(h)) continue;
-      blocks.add(topBlock(h));
+      const block = topBlock(h);
+      if (isPageShell(block)) continue;
+      blocks.add(block);
     }
     return [...blocks];
   }
@@ -81,5 +108,5 @@
     return [...out];
   }
 
-  root.NoAIO = { AIO_LABELS, HIDDEN_CLASS, isAioLabel, findAioBlocks, findAiModeEntries };
+  root.NoAIO = { AIO_LABELS, HIDDEN_CLASS, isAioLabel, isAioHeading, findAioBlocks, findAiModeEntries };
 })(typeof globalThis !== "undefined" ? globalThis : this);
