@@ -27,7 +27,7 @@ Open-source Chrome extension that removes Google's **AI Overview** (*Visión gen
 
 ## Install
 
-- **Chrome Web Store:** *coming soon*
+- **Chrome Web Store:** [Add to Chrome](https://chromewebstore.google.com/detail/kpjhhjiilfbfcceniodmogmjilefeeai)
 - **From source:** `git clone`, then go to `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the folder.
 
 ## How it works
