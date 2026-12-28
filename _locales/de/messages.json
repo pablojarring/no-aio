@@ -8,6 +8,9 @@
   "on": {
     "message": "An"
   },
+  "off": {
+    "message": "Aus"
+  },
   "mode": {
     "message": "Modus"
   },
@@ -31,5 +34,8 @@
   },
   "extShortName": {
     "message": "No AIO"
+  },
+  "toggleLabel": {
+    "message": "No AIO ein- oder ausschalten"
   }
 }

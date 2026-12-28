@@ -12,12 +12,17 @@
   style.textContent = `.${HIDDEN_CLASS}{display:none !important}`;
   (document.head || document.documentElement).appendChild(style);
 
+  // Solo escribe la clase si falta: así ocultar no dispara más mutaciones.
+  function hide(el) {
+    if (!el.classList.contains(HIDDEN_CLASS)) el.classList.add(HIDDEN_CLASS);
+  }
+
   function scan() {
     scheduled = false;
     if (!settings.enabled) return;
-    for (const el of findAioBlocks(document)) el.classList.add(HIDDEN_CLASS);
+    for (const el of findAioBlocks(document)) hide(el);
     if (settings.hideAiMode) {
-      for (const el of findAiModeEntries(document)) el.classList.add(HIDDEN_CLASS);
+      for (const el of findAiModeEntries(document)) hide(el);
     }
   }
 
@@ -46,7 +51,9 @@
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "sync") return;
-    for (const [k, { newValue }] of Object.entries(changes)) settings[k] = newValue;
+    for (const [k, { newValue }] of Object.entries(changes)) {
+      settings[k] = newValue === undefined ? DEFAULTS[k] : newValue;
+    }
     unhideAll();
     schedule();
   });

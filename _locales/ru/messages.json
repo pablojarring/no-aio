@@ -8,6 +8,9 @@
   "on": {
     "message": "Вкл."
   },
+  "off": {
+    "message": "Выкл."
+  },
   "mode": {
     "message": "Режим"
   },
@@ -31,5 +34,8 @@
   },
   "extShortName": {
     "message": "No AIO"
+  },
+  "toggleLabel": {
+    "message": "Включить или выключить No AIO"
   }
 }
